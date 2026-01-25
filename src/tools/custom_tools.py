@@ -32,7 +32,7 @@ async def check_prime(nums: list[int]) -> str:
 
 
 async def check_weather(latitude: float, longitude: float) -> str:
-    """Check the weather for a given location.
+    """Check the weather for a given location. LLM needs to use own knowledge to fetch the latitude and longitude of the provided location to use this tool.
 
     Args:
     latitude: The latitude of the location.
