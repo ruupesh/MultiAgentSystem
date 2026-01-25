@@ -1,0 +1,8 @@
+a2a-sdk
+fastapi
+uvicorn
+google-adk
+litellm
+mcp
+duckduckgo-mcp-server
+uv
