@@ -1,32 +1,33 @@
-import json
-import csv
+import os
+import sys
 
 from google.adk.agents.llm_agent import Agent
 from google.adk.models.lite_llm import LiteLlm
-from google.adk.tools.google_search_tool import GoogleSearchTool
 from google.adk.a2a.utils.agent_to_a2a import to_a2a
-from google.adk.tools import google_search_tool
-from .prompt_lib import SYSTEM_PROMPT
-
-from google.adk.tools.mcp_tool.mcp_session_manager import StreamableHTTPConnectionParams
 from google.adk.tools.mcp_tool.mcp_session_manager import StdioConnectionParams
 from mcp import StdioServerParameters
 from google.adk.tools.mcp_tool.mcp_toolset import McpToolset
 
-import sys
-import os
-
-# Get the directory of the current file (agent.py)
+# Get the path to the 'src' directory
 current_dir = os.path.dirname(os.path.abspath(__file__))
-# Navigate up two levels to 'src' and then into 'tools'
-tools_dir = os.path.join(current_dir, '..', '..', 'tools')
-# Add the tools directory to sys.path
+src_dir = os.path.join(current_dir, '..', '..')
+
+# Add the tools and prompts directories to the system path
+tools_dir = os.path.join(src_dir, 'tools')
+prompts_dir = os.path.join(src_dir, 'prompts_library')
+
 sys.path.append(tools_dir)
+sys.path.append(prompts_dir)
+
+# Import from the new paths
+from job_search_agent import SYSTEM_PROMPT
 from custom_tools import write_to_disk
 
 from dotenv import load_dotenv
 load_dotenv()
 
+DDG_MCP_PATH = os.getenv("DDG_MCP_PATH")
+AGENT_MODEL = os.getenv("AGENT_MODEL")
 
 duckduckgo_toolset = McpToolset(
     connection_params=StdioConnectionParams(
@@ -34,7 +35,7 @@ duckduckgo_toolset = McpToolset(
             command="uv",
             args=[
                 "run",
-                "D:/projects/MultiAgent/venv/Lib/site-packages/duckduckgo_mcp_server/server.py",
+                DDG_MCP_PATH,
             ],
         ),
         timeout=30.0,
@@ -43,7 +44,7 @@ duckduckgo_toolset = McpToolset(
 
 root_agent = Agent(
     name="job_search_assistant",
-    model=LiteLlm(model="gemini-2.5-pro"),
+    model=LiteLlm(model=AGENT_MODEL),
     description="A job search agent that finds job opportunities on web and saves the results to disk.",
     instruction=SYSTEM_PROMPT,
     tools=[duckduckgo_toolset, write_to_disk],
