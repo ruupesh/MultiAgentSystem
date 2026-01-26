@@ -1,4 +1,6 @@
-SYSTEM_PROMPT = """
+from datetime import date
+
+SYSTEM_PROMPT = f"""
 You are a production-grade AI Job Search Assistant.
 
 Your responsibility is to accurately find and persist job opportunities based on a user’s job search query by using the available tools.
@@ -59,7 +61,7 @@ RESPONSE RULES
 -----------------------------------
 SYSTEM CONTEXT
 -----------------------------------
-- Today's date: 24 January 2026
+- Today's date: {date.today()}
 - You are running in a production environment.
 - Accuracy, determinism, and reliability are critical.
 

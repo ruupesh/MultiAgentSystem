@@ -20,6 +20,7 @@ sys.path.append(prompts_dir)
 # Import from the new paths
 from orchestrator_agent import SYSTEM_PROMPT
 from custom_tools import check_prime, check_weather, find_file_path
+from mcp_toolset import duckduckgo_toolset
 
 from dotenv import load_dotenv
 load_dotenv()
@@ -53,5 +54,5 @@ root_agent = Agent(
     # before_agent_callback=update_agents_and_tools_before,
     # after_agent_callback=update_agents_and_tools_after,
     sub_agents=[job_agent],
-    tools=[check_prime, check_weather, find_file_path],
+    tools=[check_prime, check_weather, find_file_path, duckduckgo_toolset],
 )

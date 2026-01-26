@@ -22,25 +22,12 @@ sys.path.append(prompts_dir)
 # Import from the new paths
 from job_search_agent import SYSTEM_PROMPT
 from custom_tools import write_to_disk
+from mcp_toolset import duckduckgo_toolset
 
 from dotenv import load_dotenv
 load_dotenv()
 
-DDG_MCP_PATH = os.getenv("DDG_MCP_PATH")
 AGENT_MODEL = os.getenv("AGENT_MODEL")
-
-duckduckgo_toolset = McpToolset(
-    connection_params=StdioConnectionParams(
-        server_params=StdioServerParameters(
-            command="uv",
-            args=[
-                "run",
-                DDG_MCP_PATH,
-            ],
-        ),
-        timeout=30.0,
-    )
-)
 
 root_agent = Agent(
     name="job_search_assistant",
