@@ -1,8 +1,10 @@
 a2a-sdk
 fastapi
-uvicorn
+uvicorn[standard]
+pydantic
 google-adk
 litellm
 mcp
 duckduckgo-mcp-server
 uv
+python-dotenv
